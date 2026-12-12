@@ -64,5 +64,10 @@ instances_dict = {
     'port_number': [22, 3389]
 }
 print(instances_dict)
+
+
+emp = {'eid':123,'ename':'Raj','edept':'sales'}
+print(type(emp))
+print(len(emp))
   
 

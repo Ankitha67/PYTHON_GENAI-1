@@ -44,4 +44,8 @@ obj1 = product()
 print('A',obj1.pcost)
 obj1.f1(600)
 print('C',obj1.pcost)
+
+
+
+# Task 
         

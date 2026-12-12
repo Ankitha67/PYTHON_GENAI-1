@@ -29,4 +29,7 @@ with open('network_config.txt', 'w') as file:
         file.write(f'{key} = {value}\n')
 
 
-print('\nNew network configuration file created successfully!')        
+print('\nNew network configuration file created successfully!')
+
+
+

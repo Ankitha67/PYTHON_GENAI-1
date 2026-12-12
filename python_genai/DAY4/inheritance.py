@@ -1,0 +1,106 @@
+#inheritance 
+# ISA 
+class product:
+  pname = 'pX'
+
+class customer:
+  cname = 'cusA'
+
+objP = product()
+print(objP.pname)
+
+# objP.cname # AttributeError: 'product' object has no attribute 'cname'
+
+objC = customer()
+print(objC.cname)
+#objC.pname AttributeError: 'customer' object has no attribute 'pname' # 
+
+class product:
+  pname = 'pX'
+
+class customer(product): # single inheritance
+  cname = 'cusA'
+
+Cobj = customer()
+print(Cobj.pname,Cobj.cname)
+
+
+class product:
+  pname = 'pX'
+  pid = 'P123' # product ID
+
+class customer(product): # single inheritance
+  cname = 'cusA'
+  pid = 45 # pin number
+
+Cobj = customer()
+print(Cobj.pname,Cobj.cname)
+print(Cobj.pid)
+
+class product:
+  pname = 'pX'
+  pid = 'P123' # product ID
+
+class customer(product): # single inheritance
+  cname = 'cusA'
+  pid = 45 # pin number
+  var = product.pid # we can access parent class attribute
+
+Cobj = customer()
+print(Cobj.pname,Cobj.cname)
+print(Cobj.pid)
+print(Cobj.var)
+
+class product:
+  def display(self):
+    print('display product details:-')
+
+class customer(product):
+  def report(self):
+    print('Customer repot')
+
+Cobj = customer()
+Cobj.display()
+Cobj.report()
+
+class product:
+  def display(self):
+    print('display product details:-')
+
+class customer(product):
+  def display(self):
+    print('display customer details:-')
+
+Cobj = customer()
+Cobj.display()
+Cobj.display()
+
+class product:
+  def display(self):
+    print('display product details:-')
+
+class customer(product):
+  def display(self):
+    print('display customer details:-')
+    super().display() # from python 2.7 updated - Invoking parent class display
+
+Cobj = customer()
+Cobj.display()
+
+
+# file: ab.py
+# ---------------
+class product:
+  def __init__(self):
+    print('display product details:-')
+
+# file: demo1.py
+# --------------------
+import ab
+class customer(ab.product):
+  def display(self):
+    print('display customer details:-')
+#--------------------------------------------
+import demo1
+Cobj = demo1.customer()
+Cobj.display()

@@ -1,6 +1,75 @@
-# module 
-#existing python code or file
-# code reusable 
-# ex: json request pprint(prettyprint)
-import sys 
-print(sys.version)
+# # module 
+# #existing python code or file
+# # code reusable 
+# # ex: json request pprint(prettyprint)
+# ## module
+# #  ----------
+# #  |->existing python code/file
+# #  |->Code resuable
+# # ex: json requests pprint ...
+
+# '''
+# E:\> dir {Enter}
+# <empty> - There is no file
+# E:\> notepad ab.py # create a new python
+
+# file: E:\ab.py
+# -------------------
+# app = 'flask'
+# port = 5000
+# -------------------
+# E:\> dir {Enter}
+# ab.py
+# E:\> python ab.py {Enter}
+# <empty>
+
+# E:\>python {Enter}
+# >>>
+# >>> import ab   # sourcing / including/loading
+# >>> ab.app      # <moduleName>.<member>
+# flask
+# >>> exit()
+# E:\>notepad p1.py
+# import ab
+# print(ab.app)
+# ------------------
+# E:\>python p1.py
+# flask
+# E:\> dir
+# ab.py <== loadable file
+# p1.py <== running file
+
+# ab.py
+# p1.py
+# ----------//same directory
+# E:\>mkdir Demo
+# E:\>cd Demo
+# E:\Demo\>notepad p2.py
+# import ab
+# print(ab.app)
+
+# E:\Demo\> python p2.py
+# ModuleNotFound 'ab' module
+# ..............
+
+# import module
+# |-> 1st test - where module is located ? refer sys.path ->list
+# E:\>                                           ---------
+#      |->2nd -> if module is exists
+#                                 |-> pvm ab.py -> ab.pyc
+#                                      |-> ab.pyc
+#                                      __pycache__/ab.pyc
+
+# pip install <moduleName>
+# mac/linux -> pip3 install <moduleName>
+
+import os
+import sys
+import platform
+
+print("Operating System:", sys.platform)
+
+os.system("systeminfo")
+
+obj = os.popen("systeminfo")
+print(obj.read())
