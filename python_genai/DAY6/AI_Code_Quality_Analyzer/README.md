@@ -152,8 +152,5 @@ The project demonstrates how Python programming concepts, OOP, AST-based source-
 
 
 
-## 🚀 Live Project
-
-[Click here to view the CodeIQ Project](https://bit.ly/ai-assisted-python)
-or 
+## 🚀 Live Project 
 https://aiassistedpythoncodegenerator-tigz4weiwv8nsb4v2b4cuz.streamlit.app/
