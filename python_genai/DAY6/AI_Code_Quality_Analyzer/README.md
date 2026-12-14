@@ -149,3 +149,11 @@ Yashaswini HMReport Generation & Logging	Implemented code-quality report generat
 ## 11. Conclusion
 
 The project demonstrates how Python programming concepts, OOP, AST-based source-code analysis, file handling, logging, exception handling and unit testing can be combined to create a practical developer utility.
+
+
+
+## 🚀 Live Project
+
+[Click here to view the CodeIQ Project](https://bit.ly/ai-assisted-python)
+or 
+https://aiassistedpythoncodegenerator-tigz4weiwv8nsb4v2b4cuz.streamlit.app/
