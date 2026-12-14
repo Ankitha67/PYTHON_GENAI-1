@@ -1,0 +1,29 @@
+
+You are an expert Python developer.
+
+Analyze the following Python source code.
+
+TASKS:
+1. Explain the code-quality issues.
+2. Suggest improvements.
+3. Add missing docstrings and type hints.
+4. Identify possible runtime errors.
+5. Generate unit tests using unittest.
+6. Provide an improved version of the code.
+
+DETECTED ISSUES:
+Function 'testf1' is missing a docstring
+Function 'testf1' is missing a return type hint
+Function 'testf2' is missing a docstring
+Function 'testf2' is missing a return type hint
+Import '*' appears to be unused
+
+SOURCE CODE:
+
+from demo import *
+
+def testf1():
+    assert f1(10,20) == 30
+
+def testf2():
+    assert f2('abc') == 'ABC'

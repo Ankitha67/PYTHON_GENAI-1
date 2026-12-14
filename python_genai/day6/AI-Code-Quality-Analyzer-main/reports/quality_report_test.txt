@@ -1,0 +1,30 @@
+
+========================================
+       PYTHON CODE QUALITY REPORT
+========================================
+
+Generated On: 2026-12-14 13:47:42
+
+File Name: test.py
+
+--------------- CODE METRICS ------------
+
+Total Functions : 2
+Total Classes   : 0
+Total Imports   : 1
+Total Lines     : 8
+Non-Empty Lines : 5
+
+--------------- QUALITY ISSUES ----------
+
+Total Issues Found: 5
+
+1. Function 'testf1' is missing a docstring
+2. Function 'testf1' is missing a return type hint
+3. Function 'testf2' is missing a docstring
+4. Function 'testf2' is missing a return type hint
+5. Import '*' appears to be unused
+
+========================================
+             END OF REPORT
+========================================

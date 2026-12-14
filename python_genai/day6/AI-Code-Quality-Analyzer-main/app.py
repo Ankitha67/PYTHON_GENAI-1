@@ -8,6 +8,7 @@ from pathlib import Path
 from analyzer.code_metrics import CodeMetrics
 from analyzer.quality_rules import QualityRules
 from analyzer.report_generator import ReportGenerator
+from analyzer.recommendation_applier import apply_recommendations
 from ai_assistant.ai_suggestions import AISuggestions
 
 
@@ -236,6 +237,8 @@ if uploaded_file is not None:
     st.info(f"Selected file: {uploaded_file.name}")
 
     if st.button("🔍 Analyze My Code", use_container_width=True):
+
+        st.session_state.pop("improved_results", None)
 
         try:
 
@@ -536,7 +539,6 @@ if "analysis_results" in st.session_state:
             use_container_width=True
         )
 
-
     # ==============================================
     # TAB 4: SOURCE CODE
     # ==============================================
@@ -547,6 +549,137 @@ if "analysis_results" in st.session_state:
 
         st.code(
             results["source_code"],
+            language="python",
+            line_numbers=True
+        )
+
+    # ==============================================
+    # APPLY RECOMMENDATIONS AND DOWNLOAD
+    # ==============================================
+
+    st.divider()
+    st.markdown(
+        '<div class="section-title">✨ Apply Recommendations</div>',
+        unsafe_allow_html=True
+    )
+    st.write(
+        "Create a separate improved Python file using the generated "
+        "recommendations. Your uploaded original will not be changed."
+    )
+
+    if st.button(
+        "✨ Apply Recommendations",
+        use_container_width=True,
+        key="apply_recommendations"
+    ):
+        st.session_state.pop("improved_results", None)
+
+        try:
+            improved_source = apply_recommendations(
+                results["source_code"],
+                results["suggestions"]
+            )
+
+            if improved_source == results["source_code"]:
+                st.warning(
+                    "No supported changes were needed for this file."
+                )
+            else:
+                improved_filename = (
+                    f"improved_{Path(results['filename']).name}"
+                )
+                improved_scan_result = {
+                    "file_path": improved_filename,
+                    "source_code": improved_source,
+                    "syntax_tree": ast.parse(improved_source)
+                }
+                improved_metrics = CodeMetrics().calculate_metrics(
+                    improved_scan_result
+                )
+                improved_issues = QualityRules().analyze_quality(
+                    improved_scan_result
+                )
+                improved_path = Path("reports") / improved_filename
+                improved_path.parent.mkdir(
+                    parents=True,
+                    exist_ok=True
+                )
+                improved_path.write_text(
+                    improved_source,
+                    encoding="utf-8"
+                )
+
+                st.session_state["improved_results"] = {
+                    "filename": improved_filename,
+                    "source_code": improved_source,
+                    "metrics": improved_metrics,
+                    "issues": improved_issues,
+                    "path": str(improved_path)
+                }
+                st.success(
+                    "Recommendations applied. The original file "
+                    "was not modified."
+                )
+
+        except (OSError, SyntaxError, ValueError) as error:
+            st.error(f"Could not apply recommendations: {error}")
+
+    improved_results = st.session_state.get("improved_results")
+    if improved_results:
+        st.markdown(
+            '<div class="section-title">✅ Improved Code Results</div>',
+            unsafe_allow_html=True
+        )
+        st.caption(
+            f"Saved separately as {improved_results['path']}"
+        )
+
+        improved_metrics = improved_results["metrics"]
+        improved_issues = improved_results["issues"]
+        metric_columns = st.columns(4)
+        for column, label, value in zip(
+            metric_columns,
+            ("FUNCTIONS", "CLASSES", "IMPORTS", "QUALITY ISSUES"),
+            (
+                improved_metrics["total_functions"],
+                improved_metrics["total_classes"],
+                improved_metrics["total_imports"],
+                len(improved_issues)
+            )
+        ):
+            column.metric(label, value)
+
+        st.download_button(
+            "📄 Download Improved Code (Text)",
+            data=improved_results["source_code"],
+            file_name=(
+                f"{Path(improved_results['filename']).stem}.txt"
+            ),
+            mime="text/plain",
+            use_container_width=True,
+            key="download_improved_text"
+        )
+
+        st.caption(
+            "The improved Python source downloads as a .txt file so "
+            "Windows opens it for viewing instead of running it."
+        )
+
+        if improved_issues:
+            st.subheader("Updated Quality Issues")
+            st.dataframe(
+                pd.DataFrame({
+                    "Quality Issue": improved_issues
+                }),
+                use_container_width=True,
+                hide_index=True
+            )
+        else:
+            st.success("The improved file has no detected quality issues.")
+
+        st.subheader("Improved Python Source")
+        st.code(
+            improved_results["source_code"],
             language="python",
             line_numbers=True
         )

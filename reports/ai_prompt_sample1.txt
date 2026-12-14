@@ -1,0 +1,74 @@
+
+You are an expert Python developer.
+
+Analyze the following Python source code.
+
+TASKS:
+1. Explain the code-quality issues.
+2. Suggest improvements.
+3. Add missing docstrings and type hints.
+4. Identify possible runtime errors.
+5. Generate unit tests using unittest.
+6. Provide an improved version of the code.
+
+DETECTED ISSUES:
+Function 'calculate_total' is missing a docstring
+Parameter 'price' in function 'calculate_total' is missing a type hint
+Parameter 'quantity' in function 'calculate_total' is missing a type hint
+Function 'calculate_total' is missing a return type hint
+Function 'calculate_discount' is missing a docstring
+Parameter 'amount' in function 'calculate_discount' is missing a type hint
+Parameter 'discount' in function 'calculate_discount' is missing a type hint
+Function 'calculate_discount' is missing a return type hint
+Function 'greet_user' is missing a docstring
+Parameter 'name' in function 'greet_user' is missing a type hint
+Function 'greet_user' is missing a return type hint
+Class 'Employee' is missing a docstring
+Function 'calculate_average' is missing a docstring
+Parameter 'numbers' in function 'calculate_average' is missing a type hint
+Function 'calculate_average' is missing a return type hint
+Function '__init__' is missing a docstring
+Parameter 'name' in function '__init__' is missing a type hint
+Parameter 'salary' in function '__init__' is missing a type hint
+Function '__init__' is missing a return type hint
+Function 'display_details' is missing a docstring
+Function 'display_details' is missing a return type hint
+Import 'math' appears to be unused
+Import 'os' appears to be unused
+
+SOURCE CODE:
+
+
+import math
+import os
+
+
+def calculate_total(price, quantity):
+    total = price * quantity
+    return total
+
+
+def calculate_discount(amount, discount):
+    result = amount - (amount * discount / 100)
+    return result
+
+
+def greet_user(name):
+    print("Welcome", name)
+
+
+class Employee:
+
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+
+    def display_details(self):
+        print("Employee:", self.name)
+        print("Salary:", self.salary)
+
+
+def calculate_average(numbers):
+    return sum(numbers) / len(numbers)
+
+

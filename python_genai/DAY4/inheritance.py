@@ -104,3 +104,20 @@ class customer(ab.product):
 import demo1
 Cobj = demo1.customer()
 Cobj.display()
+
+class Pa:
+  pass
+
+class Pb():
+  pass
+
+class C1(Pa,Pb): # multiple inheritance
+  pass
+
+class Pa:
+  pass
+class Pb(Pa):
+  pass
+class Pc(Pb):
+  pass
+# --------------- Multilevel inheritance

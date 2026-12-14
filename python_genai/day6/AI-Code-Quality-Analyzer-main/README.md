@@ -1,4 +1,5 @@
 # AI-Assisted Python Code Quality & Documentation Analyzer
+  LINK:   https://aiassistedpythoncodegenerator-tigz4weiwv8nsb4v2b4cuz.streamlit.app/      ||  https://bit.ly/ai-assisted-python
 
 ## 1. Project Overview
 
@@ -17,6 +18,8 @@ It also prepares AI prompts for improvement suggestions and unit-test generation
 - Identify potentially unused imports.
 - Generate code-quality reports.
 - Prepare AI-assisted improvement prompts.
+- Apply supported recommendations locally and download an improved Python
+  file without changing the uploaded original.
 - Test functionality using Python unittest.
 
 ## 3. Technologies Used
@@ -35,8 +38,9 @@ It also prepares AI prompts for improvement suggestions and unit-test generation
 ## 4. Project Structure
 
 ```text
-AI_Code_Quality_Analyzer/
+AI_ASSISTED_PYTHON_CODE_GENERATOR/
 │
+├── app.py
 ├── main.py
 ├── config.py
 ├── requirements.txt
@@ -47,6 +51,7 @@ AI_Code_Quality_Analyzer/
 │   ├── file_scanner.py
 │   ├── code_metrics.py
 │   ├── quality_rules.py
+│   ├── recommendation_applier.py
 │   └── report_generator.py
 │
 ├── ai_assistant/
@@ -58,7 +63,8 @@ AI_Code_Quality_Analyzer/
 │
 ├── tests/
 │   ├── test_analyzer.py
-│   └── test_generated.py
+│   ├── test_generated.py
+│   └── test_recommendation_applier.py
 │
 ├── reports/
 └── logs/
@@ -71,44 +77,52 @@ AI_Code_Quality_Analyzer/
 3. Quality Rules: Detects missing docstrings, type hints and potentially unused imports.
 4. Report Generator: Creates text-based quality reports.
 5. AI Assistant: Prepares improvement suggestions and prompts for AI-assisted code review and test generation.
-6. Logging: Records application activities and errors.
-7. Testing: Validates analyzer functionality and sample-program behaviour.
+6. Recommendation Applier: Uses Python's AST and source locations to add
+   missing docstrings and type hints, and remove unused imports. It runs
+   locally without an external API or live AI model.
+7. Logging: Records application activities and errors.
+8. Testing: Validates analyzer functionality and sample-program behaviour.
 
 ## 6. How to Run
 
 ### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Anuradha654321/AI_ASSISTED_PYTHON_CODE_GENERATOR.git
 ```
 
 ### Step 2: Enter the project directory
 
 ```bash
-cd AI_Code_Quality_Analyzer
+cd AI_ASSISTED_PYTHON_CODE_GENERATOR
 ```
 
-### Step 3: Create a virtual environment
+### Step 3: Create and activate a virtual environment
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
-
-### Step 4: Activate the environment
 
 Windows PowerShell:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### Step 5: Run the analyzer
+### Step 4: Run the Streamlit dashboard
+
+```bash
+python -m streamlit run app.py
+```
+
+To run the command-line analyzer instead:
 
 ```bash
 python main.py
 ```
 
-### Step 6: Run unit tests
+### Step 5: Run unit tests
 
 ```bash
 python -m unittest discover -s tests -v
@@ -122,13 +136,12 @@ The application generates:
 - AI improvement suggestion files.
 - AI prompts for code review and test generation.
 - Application log file.
+- Separately saved improved Python files from the Streamlit dashboard.
+- A plain-text copy of improved source code for easy viewing on Windows.
 
-## 8. Testing Results
+## 8. Testing
 
-The project currently passes 16 unit tests:
-
-- 4 analyzer tests.
-- 12 sample-program tests.
+Run the complete test suite with `python -m unittest discover -s tests -v`.
 
 ## 9. Team Members
 Kanugula Ankitha  Source Code Analysis	Implemented Python file scanning, code metrics, and quality rules to identify missing docstrings, type hints and unused imports.
@@ -140,7 +153,6 @@ Yashaswini HMReport Generation & Logging	Implemented code-quality report generat
 ## 10. Future Enhancements
 
 - Direct integration with an AI API.
-- Automatic generation of improved Python source files.
 - Automated test-file generation through an AI model.
 - HTML-based interactive reports.
 - More advanced code-quality rules.
@@ -149,8 +161,3 @@ Yashaswini HMReport Generation & Logging	Implemented code-quality report generat
 ## 11. Conclusion
 
 The project demonstrates how Python programming concepts, OOP, AST-based source-code analysis, file handling, logging, exception handling and unit testing can be combined to create a practical developer utility.
-
-
-
-## 🚀 Live Project 
-https://aiassistedpythoncodegenerator-tigz4weiwv8nsb4v2b4cuz.streamlit.app/

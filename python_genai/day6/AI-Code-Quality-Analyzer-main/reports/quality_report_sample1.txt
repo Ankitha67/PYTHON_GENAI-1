@@ -1,0 +1,48 @@
+
+========================================
+       PYTHON CODE QUALITY REPORT
+========================================
+
+Generated On: 2026-12-12 16:26:09
+
+File Name: sample1.py
+
+--------------- CODE METRICS ------------
+
+Total Functions : 6
+Total Classes   : 1
+Total Imports   : 2
+Total Lines     : 34
+Non-Empty Lines : 19
+
+--------------- QUALITY ISSUES ----------
+
+Total Issues Found: 23
+
+1. Function 'calculate_total' is missing a docstring
+2. Parameter 'price' in function 'calculate_total' is missing a type hint
+3. Parameter 'quantity' in function 'calculate_total' is missing a type hint
+4. Function 'calculate_total' is missing a return type hint
+5. Function 'calculate_discount' is missing a docstring
+6. Parameter 'amount' in function 'calculate_discount' is missing a type hint
+7. Parameter 'discount' in function 'calculate_discount' is missing a type hint
+8. Function 'calculate_discount' is missing a return type hint
+9. Function 'greet_user' is missing a docstring
+10. Parameter 'name' in function 'greet_user' is missing a type hint
+11. Function 'greet_user' is missing a return type hint
+12. Class 'Employee' is missing a docstring
+13. Function 'calculate_average' is missing a docstring
+14. Parameter 'numbers' in function 'calculate_average' is missing a type hint
+15. Function 'calculate_average' is missing a return type hint
+16. Function '__init__' is missing a docstring
+17. Parameter 'name' in function '__init__' is missing a type hint
+18. Parameter 'salary' in function '__init__' is missing a type hint
+19. Function '__init__' is missing a return type hint
+20. Function 'display_details' is missing a docstring
+21. Function 'display_details' is missing a return type hint
+22. Import 'math' appears to be unused
+23. Import 'os' appears to be unused
+
+========================================
+             END OF REPORT
+========================================
