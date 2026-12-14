@@ -1,6 +1,0 @@
-Failed user input pin:567 - pin entry date/time:Wed Dec  9 15:14:00 2026
-Success pin is matched - 2 pin entry date/time: Wed Dec  9 15:14:02 2026
-WARNING 2026-12-12 15:03:56,185 Failed - User input pin 456 is not matched
-WARNING 2026-12-12 15:03:59,509 Failed - User input pin 7890 is not matched
-WARNING 2026-12-12 15:04:02,431 Failed - User input pin 345 is not matched
-ERROR 2026-12-12 15:04:02,447 Sorry your pin is blocked
